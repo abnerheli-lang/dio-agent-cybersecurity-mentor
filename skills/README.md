@@ -1,23 +1,72 @@
-# Skills do DIO Agent
+# DIO Agent — Mentor de Cibersegurança e Revisão DevSecOps
 
-## O que é uma skill
+> **Aviso Ético e Escopo Educacional:** Todo o estudo, os cenários e os testes documentados neste repositório foram conduzidos exclusivamente em ambiente de laboratório isolado, com finalidade estritamente educacional para compreensão de mecanismos de ataque, detecção e defesa cibernética.
 
-Uma **skill** é um guia passo a passo que ensina o agente a executar uma tarefa específica bem feita. Em vez de deixar o agente improvisar, a skill dá um processo claro a seguir.
+## Sobre a Especialização
 
-Cada skill fica em uma pasta com um arquivo `SKILL.md`, no formato do padrão aberto de skills para agentes. O que faz o DIO Agent usar a skill é o registro dela no `AGENTS.md`.
+Este projeto evolui o repositório base [`digitalinnovationone/dio-agent`](https://github.com/digitalinnovationone/dio-agent) para transformar o agente em um **Mentor de Cibersegurança (AppSec & InfraSec)**.
 
-## Como o agente usa as skills
+Em vez de responder diretamente com comandos ou soluções soltas sem avaliar o cenário, o agente atua de forma investigativa e estruturada:
+1. **Investiga o contexto** (ativo, ambiente, exposição, privilégios, dados sensíveis e controles existentes) antes de sugerir qualquer intervenção;
+2. **Avalia o risco** com base na tríade **CIA** (Confidencialidade, Integridade e Disponibilidade), classificando **Probabilidade**, **Impacto** e **Severidade**;
+3. **Mapeia referências técnicas** (CWE, OWASP Top 10 e MITRE ATT&CK);
+4. **Orienta contenção, correção definitiva e validação** em laboratório.
 
-O estudante não precisa "chamar" a skill. Basta conversar de forma natural. O agente identifica a necessidade e aplica a skill certa por trás dos panos.
+---
 
-Por exemplo, se o estudante diz "não sei por onde começar", o agente usa a skill de plano de estudos.
+## Arquivos Criados e Alterados
 
-A lista oficial de skills, com quando usar cada uma, fica na seção **Skills** do [`AGENTS.md`](../AGENTS.md).
+| Arquivo | Tipo | Finalidade |
+| :--- | :--- | :--- |
+| `skills/vulnerability-analysis/SKILL.md` | Criado | Roteiro comportamental que exige coleta de contexto antes da remediação e padroniza o parecer técnico de risco. |
+| `skills/vulnerability-analysis/README.md` | Criado | Documentação explicativa da skill de análise de vulnerabilidades e seus gatilhos de uso. |
+| `skills/devsecops-code-review/SKILL.md` | Criado | **Melhoria escolhida:** checklist preventivo (*Pre-Merge Gate*) para auditar alterações de código antes do deploy em produção. |
+| `skills/devsecops-code-review/README.md` | Criado | Documentação da skill de revisão preventiva DevSecOps. |
+| `agent/knowledge/security-basics.md` | Criado | Base conceitual com definições de ativo, vulnerabilidade, ameaça, risco, tríade CIA, matriz de severidade e boas práticas. |
+| `agent/persona.md` | Alterado | Inclusão da postura de mentor sênior de cibersegurança, diretrizes éticas/defensivas e triagem investigativa. |
+| `AGENTS.md` | Alterado | Registro das skills `vulnerability-analysis` e `devsecops-code-review` na tabela de roteamento do agente. |
+| `lab/app_vulneravel.py` e `lab/app_corrigido.py` | Criado | Scripts controlados de laboratório utilizados para testar e validar a mitigação de SQL Injection. |
 
-## Como criar uma nova skill
+---
 
-1. Crie uma pasta dentro de `skills/` com um nome curto em inglês (ex.: `study-plan`).
-2. Adicione um arquivo `SKILL.md` com o cabeçalho (`name`, igual ao nome da pasta, e `description`, que diz quando usar a skill) e o processo passo a passo. Use as skills existentes como modelo.
-3. Registre a skill em dois lugares: na tabela da seção **Skills** do `AGENTS.md`, para o agente saber quando usá-la, e na tabela de skills do `README.md`, para o estudante saber que ela existe.
+## Melhoria Implementada: Gate Preventivo DevSecOps (`devsecops-code-review`)
 
-Mantenha a skill curta e direta. Ela é lida pelo agente a cada uso, então cada linha a mais custa tokens.
+Como evolução adicional ao fluxo principal, foi implementada a skill `devsecops-code-review` para atuar na revisão de alterações de código antes do *merge* ou deploy em produção (*Shift-Left Security*), inspecionando:
+- Segredos ou credenciais *hardcoded*;
+- Injeções e validação insuficiente de entrada;
+- Falhas de autenticação ou autorização;
+- Exposição de *stack traces* ou dados sensíveis em logs;
+- Configurações inseguras ou criptografia fraca.
+
+A revisão encerra com um parecer objetivo de *gate* (`APROVADO`, `APROVADO COM RESSALVAS` ou `BLOQUEADO - CORREÇÃO OBRIGATÓRIA`) e orientação prática de correção.
+
+---
+
+## Como Executar no Hermes (Terminal do VS Code)
+
+1. Clone o repositório e abra o terminal **na pasta raiz do projeto**:
+   ```bash
+   git clone [https://github.com/abnerheli-lang/dio-agent-cybersecurity-mentor.git](https://github.com/abnerheli-lang/dio-agent-cybersecurity-mentor.git)
+   cd dio-agent-cybersecurity-mentor
+   ```
+2. Inicie o Hermes na pasta do projeto para carregar `AGENTS.md`, `agent/persona.md`, `agent/knowledge/security-basics.md` e as skills em `skills/`:
+   ```bash
+   hermes
+   ```
+3. Conduza os testes no terminal:
+   - Solicite a análise de `lab/app_vulneravel.py` como especialista em AppSec, com explicação da exploração e mapeamento MITRE ATT&CK;
+   - Valide a correção em `lab/app_corrigido.py` (consulta parametrizada);
+   - Descreva um cenário de infraestrutura (como um servidor Ubuntu de laboratório exposto na internet) e verifique as perguntas de contexto feitas antes de sugerir comandos.
+
+---
+
+## Evidências dos Testes em Laboratório
+
+### 1. Análise do Código Vulnerável (`lab/app_vulneravel.py`)
+![Detecção do SQL Injection no Código Vulnerável](images/01-analise-app-vulneravel.jpg)
+
+### 2. Validação da Correção (`lab/app_corrigido.py`)
+![Confirmação da Mitigação com Consulta Parametrizada](images/02-validacao-app-corrigido.jpg)
+
+### 3. Triagem de Contexto em Servidor Exposto
+![Agente Priorizando a Coleta de Contexto em Infraestrutura](images/03-perguntas-contexto-ubuntu.jpg)
