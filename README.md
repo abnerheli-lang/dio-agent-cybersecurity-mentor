@@ -63,10 +63,10 @@ A revisão encerra com um parecer objetivo de *gate* (`APROVADO`, `APROVADO COM 
 ## Evidências dos Testes em Laboratório
 
 ### 1. Análise do Código Vulnerável (`lab/app_vulneravel.py`)
-![Detecção do SQL Injection no Código Vulnerável](images/01-analise-app-vulneravel.jpg)
+![Detecção do SQL Injection no Código Vulnerável](image/01-analise-app-vulneravel.jpg)
 
 ### 2. Validação da Correção (`lab/app_corrigido.py`)
-![Confirmação da Mitigação com Consulta Parametrizada](images/02-validacao-app-corrigido.jpg)
+![Confirmação da Mitigação com Consulta Parametrizada](image/02-validacao-app-corrigido.jpg)
 
 ### 3. Triagem de Contexto em Servidor Exposto
-![Agente Priorizando a Coleta de Contexto em Infraestrutura](images/03-perguntas-contexto-ubuntu.jpg)
+![Agente Priorizando a Coleta de Contexto em Infraestrutura](image/03-perguntas-contexto-ubuntu.jpg)
